@@ -1,11 +1,38 @@
-config/name = "nova"
-application/main_scene = "res://scenes/Main.tscn"
-config/icon = "res://icons/icon.svg"
-rendering/renderer/rendering_method = "gl_compatibility"
-display/window/size/viewport_width = 360
-display/window/size/viewport_height = 640
-display/window/size/stretch_mode = "canvas_items"
-display/window/size/stretch_aspect = "keep"
-display/window/width = 360
-display/window/height = 640
-display/window/resizable = false
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+run/main_scene="res://scenes/Main.tscn"
+config/features=PackedStringArray("4.8")
+main_scene="res://scenes/Title.tscn"
+
+[autoload]
+
+GameData="res://scripts/GameData.gd"
+
+[config]
+
+name="nova"
+icon="res://icons/icon.svg"
+
+[display]
+
+window/size/viewport_width=360
+window/size/viewport_height=640
+window/size/stretch_mode="canvas_items"
+window/size/stretch_aspect="keep"
+window/width=360
+window/height=640
+window/resizable=false
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"

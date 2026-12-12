@@ -1,10 +1,13 @@
+class_name Main
+
 extends Node2D
 
 @export var spawn_interval: float = 1.0
-@export var player_scene: PackedScene
-@export var enemy_scene: PackedScene
 
-var player: Player
+@onready var player_scene: PackedScene = load("res://scenes/Player.tscn")
+@onready var enemy_scene: PackedScene = load("res://scenes/Enemy.tscn")
+
+var player
 var score: int = 0
 var combo: int = 0
 var combo_timer: Timer
@@ -35,18 +38,15 @@ func _on_spawn_timeout() -> void:
 func _process(delta: float) -> void:
 	var viewport_size := get_viewport_rect().size
 	for child in get_children():
-		if child is Bullet:
+		if child.get_class() == "Bullet":
 			if child.position.y < -20:
 				child.queue_free()
-		if child is Enemy:
+		if child.get_class() == "Enemy":
 			if child.position.y > viewport_size.y + 40:
 				child.queue_free()
 
-func _on_player_hit() -> void:
-	pass
-
 func add_score(value: int, combo_multiplier: float) -> void:
-	score += value * combo_multiplier.to_int()
+	score += int(float(value) * combo_multiplier)
 
 func _reset_combo() -> void:
 	combo = 0

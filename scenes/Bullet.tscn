@@ -1,21 +1,18 @@
-[gd_scene load_steps=1 format=3 uid="22222222222222222222222222222222"]
+[gd_scene load_steps=3 format=3 uid="22222222222222222222222222222222"]
 
 [ext_resource type="Script" path="res://scripts/Bullet.gd" id="1"]
 
 [node name="Bullet" type="Area2D"]
 script = ExtResource("1")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(0, 0)
+[node name="Body" type="ColorRect" parent="."]
+color = Color(1, 1, 0.3, 1)
+size = Vector2(6, 14)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, 0)
-shape = SubResource("1")
 
 [node name="LifeTimer" type="Timer" parent="."]
 wait_time = 2.0
 one_shot = true
 autostart = true
-
-[sub_resource type="RectangleShape2D" id="1"]
-size = Vector2(6, 14)

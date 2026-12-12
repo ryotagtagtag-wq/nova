@@ -16,6 +16,9 @@ func _ready() -> void:
 	move_timer = get_node("MoveTimer")
 	move_timer.timeout.connect(_on_move_timeout)
 	body_entered.connect(_on_body_entered)
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(26, 26)
+	get_node("CollisionShape2D").shape = shape
 
 func _process(delta: float) -> void:
 	position.y += speed * delta
@@ -34,6 +37,6 @@ func take_damage(dmg: int) -> void:
 		queue_free()
 
 func _on_body_entered(body: Node2D) -> void:
-	if body is Bullet:
+	if body.get_class() == "Bullet":
 		take_damage(body.damage)
 		body.queue_free()
